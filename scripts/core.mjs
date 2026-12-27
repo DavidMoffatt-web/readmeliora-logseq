@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const from = mkdtempSync(join(tmpdir(), 'readmeliora-core-'));
-execFileSync('git', ['clone', '-q', '--depth', '1', 'https://github.com/DavidMoffatt-web/readmeliora-notes-plugins', from], { stdio: 'inherit' });
+execFileSync('git', ['clone', '-q', '--depth', '1', 'https://github.com/DavidMoffatt-web/readmeliora-obsidian', from], { stdio: 'inherit' });
 rmSync('core', { recursive: true });
 cpSync(join(from, 'core'), 'core', { recursive: true });
 rmSync(from, { recursive: true });

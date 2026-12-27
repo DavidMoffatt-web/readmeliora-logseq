@@ -8,7 +8,7 @@ Syncs your [ReadMeliora](https://readmeliora.com) highlights, and if you like th
 
 Made for **file-based graphs** (Markdown). The database version of Logseq is still in beta and is not supported.
 
-Use Obsidian? See [ReadMeliora for Obsidian](https://github.com/DavidMoffatt-web/readmeliora-notes-plugins).
+Use Obsidian? See [ReadMeliora for Obsidian](https://github.com/DavidMoffatt-web/readmeliora-obsidian).
 
 ## Before you install
 
@@ -104,7 +104,7 @@ npm run test:logseq     # the plugin in the real Logseq
 
 The last one needs Linux with `xvfb` and Playwright. It downloads Logseq once, uses an empty graph and a stand-in for ReadMeliora, and leaves screenshots in `readmeliora-apps/run` in the temporary folder. `LOGSEQ_VERSION` picks another version.
 
-`src/` holds the plugin. `core/` is a copy of the code it shares with the [Obsidian plugin](https://github.com/DavidMoffatt-web/readmeliora-notes-plugins), which is where to change and test it.
+`src/` holds the plugin. `core/` is a copy of the code it shares with the [Obsidian plugin](https://github.com/DavidMoffatt-web/readmeliora-obsidian), which is where to change and test it.
 
 ## Release
 
