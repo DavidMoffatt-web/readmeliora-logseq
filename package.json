@@ -1,0 +1,38 @@
+{
+	"name": "logseq-readmeliora",
+	"version": "0.3.3",
+	"description": "Alpha. Sync your ReadMeliora highlights and articles into your Logseq graph.",
+	"author": "David Moffatt",
+	"license": "MIT",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "node esbuild.config.mjs",
+		"typecheck": "tsc --noEmit",
+		"test": "node --import ./test/window.ts --test \"test/*.test.ts\"",
+		"test:logseq": "npm run package && xvfb-run -a node test/apps/logseq.mjs",
+		"build": "npm run typecheck && node esbuild.config.mjs production",
+		"package": "npm run build && node scripts/package.mjs",
+		"core": "node scripts/core.mjs"
+	},
+	"dependencies": {
+		"@logseq/libs": "0.3.6",
+		"nunjucks": "^3.2.4"
+	},
+	"devDependencies": {
+		"@types/node": "^22.20.5",
+		"@types/nunjucks": "^3.2.6",
+		"esbuild": "^0.28.2",
+		"mldoc": "^1.5.7",
+		"typescript": "^5.9.3"
+	},
+	"engines": {
+		"node": ">=22.18"
+	},
+	"logseq": {
+		"id": "readmeliora",
+		"title": "ReadMeliora",
+		"icon": "./icon.svg",
+		"main": "dist/index.html"
+	}
+}
