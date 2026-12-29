@@ -1,6 +1,6 @@
 # ReadMeliora for Logseq
 
-Syncs your [ReadMeliora](https://readmeliora.com) highlights, and if you like the articles themselves, into your graph. One way, from ReadMeliora to Logseq. Free; needs a free ReadMeliora account.
+For [ReadMeliora](https://readmeliora.com), a read-later app. Syncs your highlights, and if you like the articles themselves, into your graph. One way, from ReadMeliora to Logseq. Free; needs a ReadMeliora account, which is free too: [create one](https://readmeliora.com/signup).
 
 ![A page in Logseq with the highlights of an article and a note under one](https://raw.githubusercontent.com/DavidMoffatt-web/readmeliora-logseq/main/docs/logseq.png)
 
@@ -26,7 +26,7 @@ Code in saved text is made harmless before it is written, so that a saved page d
 1. From the latest release on this repository, download `logseq-readmeliora.zip` and unzip it somewhere you will keep it.
 2. In Logseq, turn on **Settings › Advanced › Developer mode**.
 3. Open **Plugins**, choose **Load unpacked plugin** and pick the `logseq-readmeliora` folder.
-4. In the plugin's settings, choose **Get a code**. ReadMeliora opens in your browser: get a pairing code there and enter it in **Pairing code**.
+4. In the plugin's settings, choose **Create account** if you have none yet, and **Get a code**. ReadMeliora opens in your browser: get a pairing code there and enter it in **Pairing code**.
 
 The graph that is open is paired; pair each graph you want to sync.
 

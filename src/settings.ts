@@ -5,11 +5,13 @@ import { labelList, type NoteFilter } from '../core/filters.ts';
 import { cleanFolder } from '../core/naming.ts';
 import { record } from '../core/parse.ts';
 import {
+	ACCOUNT_NEEDED,
 	DEFAULT_SERVER,
 	FEEDBACK_EMAIL,
 	SYNC_INTERVALS,
 	cleanServer,
 	pairingPage,
+	signUpPage,
 	templateSetting
 } from '../core/settings.ts';
 import { forgottenPairing, packState, readState, type SyncState } from '../core/state.ts';
@@ -48,11 +50,14 @@ const setting = (
 	extra: Partial<SettingSchemaDesc> = {}
 ): SettingSchemaDesc => ({ key, type, title, description, default: value, ...extra });
 
-/** Settings can only hold fields, but Logseq shows a description as HTML, so the button is a link in it. */
-const pairingDescription = (server: string) =>
-	`<a href="${pairingPage(server, 'logseq')}" class="button" style="display: inline-block; margin: 4px 0; padding: 4px 12px; border: 1px solid; border-radius: 4px">Get a code</a><br>Opens ReadMeliora in your browser. Enter the code here to pair the graph that is open.`;
+/** Settings can only hold fields, but Logseq shows a description as HTML, so a button is a link in it. */
+const linkButton = (href: string, label: string) =>
+	`<a href="${href}" class="button" style="display: inline-block; margin: 4px 0; padding: 4px 12px; border: 1px solid; border-radius: 4px">${label}</a>`;
 
-/** The settings page, whose Get a code button goes to `server`. */
+const pairingDescription = (server: string) =>
+	`${ACCOUNT_NEEDED}<br>${linkButton(signUpPage(server), 'Create account')}<br>Once you have an account, get a code and enter it here to pair the graph that is open.<br>${linkButton(pairingPage(server, 'logseq'), 'Get a code')}`;
+
+/** The settings page, whose buttons go to `server`. */
 export const schema = (server: string): SettingSchemaDesc[] => [
 	setting('status', 'heading', 'Alpha', `We don't use Logseq ourselves, so expect bugs, and tell us what works and what doesn't: ${FEEDBACK_EMAIL}`, null),
 	setting('pairingCode', 'string', 'Pairing code', pairingDescription(server), ''),

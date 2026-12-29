@@ -85,6 +85,19 @@ async function shown(name, shot) {
 }
 
 await settled();
+// Before pairing: the way to an account, for people who find the plugin first.
+await page.evaluate(() => logseq.api.set_focused_settings('readmeliora'));
+const links = page.locator('.desc-item a.button');
+await links.first().waitFor({ timeout: 10_000 });
+const offered = await links.evaluateAll((all) => all.map((link) => `${link.textContent} ${link.getAttribute('href')}`).join());
+check(
+	'the settings offer Create account, then Get a code',
+	offered === `Create account ${server.url}/signup,Get a code ${server.url}/app/settings/devices?pair=logseq`,
+	offered
+);
+await wait(500);
+await page.screenshot({ path: join(home, 'shots', 'settings.png') });
+await page.keyboard.press('Escape');
 await set('pairingCode', 'ABCD1234');
 check('pairing makes a Highlight Page for each article with highlights', pages().length === 2 && !inLibrary().length, pages().join());
 await set('allItems', true);
