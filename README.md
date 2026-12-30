@@ -95,6 +95,8 @@ Needs Node 22.18 or later.
 ```sh
 npm install
 npm test          # tests
+npm run lint      # refuses code that broke before (test/lint/, eslint.config.mjs)
+npm run lint:prune # after you fix some of the old ones that eslint-suppressions.json counts
 npm run build     # type-checks and builds dist/
 npm run package   # build, then build/logseq-readmeliora.zip
 npm run dev       # rebuilds on change

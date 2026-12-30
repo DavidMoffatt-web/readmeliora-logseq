@@ -1,0 +1,32 @@
+{
+  "core/inert.ts": {
+    "regexp/no-super-linear-backtracking": {
+      "count": 1
+    }
+  },
+  "core/library.ts": {
+    "regexp/no-super-linear-move": {
+      "count": 1
+    }
+  },
+  "core/ready.ts": {
+    "prefer-const": {
+      "count": 1
+    }
+  },
+  "core/settings.ts": {
+    "regexp/no-super-linear-move": {
+      "count": 1
+    }
+  },
+  "src/blocks.ts": {
+    "regexp/no-super-linear-move": {
+      "count": 1
+    }
+  },
+  "src/journal-date.ts": {
+    "readmeliora/own-key-lookup": {
+      "count": 1
+    }
+  }
+}
